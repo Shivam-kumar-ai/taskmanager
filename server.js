@@ -50,7 +50,7 @@ if (projectCount === 0) {
 // ---------- Middleware ----------
 app.use(cors({ origin: CORS_ORIGIN }));
 app.use(express.json());
-app.use(express.static(path.join(__dirname, '..', 'frontend')));
+app.use(express.static(__dirname));
 
 const uid = (prefix) => `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
 
