@@ -1,4 +1,4 @@
-# Ledger — Full-Stack Task Manager
+# Full-Stack Task Manager
 
 A real client/server task manager:
 
