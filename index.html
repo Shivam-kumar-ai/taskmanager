@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ledger — Task Manager</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-theme="dark">
+<div class="app">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">L</div>
+      <div class="brand-text">
+        <div class="name">Ledger</div>
+        <div class="tag">Task Log</div>
+      </div>
+    </div>
+
+    <div class="counter-box">
+      <div class="counter-label">Closed today</div>
+      <div class="counter-digits" id="counterDigits"></div>
+      <div class="counter-caption" id="counterCaption">0 tasks stamped done</div>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-title">Views</div>
+      <button class="nav-item active" data-view="today"><span class="project-row">Today</span><span class="count" id="cnt-today">0</span></button>
+      <button class="nav-item" data-view="upcoming"><span class="project-row">Upcoming</span><span class="count" id="cnt-upcoming">0</span></button>
+      <button class="nav-item" data-view="all"><span class="project-row">All Tasks</span><span class="count" id="cnt-all">0</span></button>
+      <button class="nav-item" data-view="done"><span class="project-row">Completed</span><span class="count" id="cnt-done">0</span></button>
+    </div>
+
+    <div class="nav-section" style="flex:1; overflow-y:auto;">
+      <div class="nav-title">Projects</div>
+      <div id="projectList"></div>
+      <div class="add-project">
+        <input type="text" id="newProjectInput" placeholder="New project…">
+        <button id="addProjectBtn">+</button>
+      </div>
+    </div>
+
+    <div class="sidebar-footer">
+      <span class="conn-status"><span class="conn-dot" id="connDot"></span><span id="connText">API</span></span>
+      <button class="theme-toggle" id="themeToggle">🌙 Dark</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <input type="text" class="search" id="searchInput" placeholder="Search tasks…">
+      <select class="sortsel" id="sortSelect">
+        <option value="due">Sort: Due date</option>
+        <option value="priority">Sort: Priority</option>
+        <option value="created">Sort: Newest</option>
+      </select>
+    </div>
+
+    <div class="quickadd">
+      <div class="quickadd-row1">
+        <input type="text" id="quickTitle" placeholder="Add a task and press Enter…">
+        <button class="quickadd-submit" id="quickAddBtn">Add task</button>
+      </div>
+      <div class="quickadd-meta">
+        <select id="quickProject"></select>
+        <select id="quickPriority">
+          <option value="low">Low priority</option>
+          <option value="medium" selected>Medium priority</option>
+          <option value="high">High priority</option>
+        </select>
+        <input type="date" id="quickDue">
+      </div>
+    </div>
+
+    <div id="taskContainer"></div>
+  </main>
+</div>
+
+<div class="overlay" id="editOverlay">
+  <div class="modal">
+    <h3>Edit task</h3>
+    <div class="field"><label>Title</label><input type="text" id="editTitle"></div>
+    <div class="field"><label>Description</label><textarea id="editDesc"></textarea></div>
+    <div class="field-row">
+      <div class="field"><label>Project</label><select id="editProject"></select></div>
+      <div class="field"><label>Priority</label>
+        <select id="editPriority"><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option></select>
+      </div>
+    </div>
+    <div class="field"><label>Due date</label><input type="date" id="editDue"></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="cancelEdit">Cancel</button>
+      <button class="btn btn-primary" id="saveEdit">Save changes</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
